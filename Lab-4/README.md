@@ -1,4 +1,4 @@
-# Lab 4: AI-Assisted Database Investigation
+# Lab 7: 
 
 ## Project Track
 
@@ -6,7 +6,7 @@ Track A
 
 ## Overview
 
-This folder contains work for Lab 4.
+This folder contains work for Lab 7.
 
 ## Lab Focus
 
