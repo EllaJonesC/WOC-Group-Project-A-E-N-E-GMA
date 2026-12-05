@@ -6,7 +6,7 @@ Track A
 
 ## Overview
 
-This folder contains our team's work for Lab 2 of the WOC Group Project.
+WOC's current system can result in equipment rentals and repairs being booked incorrectly, including damaged equipment being reserved for customers. These problems can create poor customer experiences, waste employee time, cause double bookings, and potentially result in lost revenue.
 
 ## Lab Focus
 
