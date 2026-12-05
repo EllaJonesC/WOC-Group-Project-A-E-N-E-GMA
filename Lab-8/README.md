@@ -1,4 +1,4 @@
-# Lab 5: Creating a Virtual Machine in Google Cloud
+# Lab 8: Creating a Virtual Machine in Google Cloud
 
 ## Project Track
 
