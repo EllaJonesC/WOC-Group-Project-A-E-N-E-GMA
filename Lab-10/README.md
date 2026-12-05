@@ -1,4 +1,4 @@
-# Lab 6: IS Collaboration with Google Drive & Gemini AI
+# Lab 10: IS Collaboration with Google Drive & Gemini AI
 
 ## Project Track
 
