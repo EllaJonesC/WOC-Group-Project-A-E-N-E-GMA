@@ -14,7 +14,7 @@ Tableau Dashboard & Business Strategy
 
 ## Lab Goal
 
-Use Tableau to analyze WOC's rental data and identify rental errors, double bookings, and equipment being rented while damaged.
+Our preliminary recommendation is for WOC to implement a new inventory software system to replace its current disconnected spreadsheet system. The goal is to streamline equipment reservations and repair workflows while reducing customer dissatisfaction.
 
 ## Files
 
