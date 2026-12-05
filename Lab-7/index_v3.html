@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Customize T-shirts, hoodies, and hats, upload a design, manage a shopping cart, schedule service, and track custom orders or returns.">
+  <title>Retail Custom Products, Orders & Returns</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --brand-primary: #123a63;
+      --brand-secondary: #0b6e69;
+      --brand-accent: #f4b942;
+      --surface: #f5f7fa;
+      --text: #1f2933;
+      --muted: #52606d;
+      --success: #176b3a;
+      --danger: #a61b1b;
+      --warning-surface: #fff4cf;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+    body { color: var(--text); font-size: 1rem; line-height: 1.65; }
+
+    a:focus-visible, button:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--brand-accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute; top: -5rem; left: 1rem; z-index: 2000;
+      padding: .75rem 1rem; color: #fff; background: #000;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* Primary navigation */
+    .navbar { background-color: var(--brand-primary); }
+    .navbar-brand, .navbar .nav-link { color: #fff; }
+    .navbar .nav-link:hover, .navbar .nav-link:focus { color: #ffe39a; }
+    .cart-button { white-space: nowrap; }
+
+    /* Hero */
+    .hero {
+      padding: 7rem 0 5rem;
+      color: #fff;
+      background: linear-gradient(120deg, var(--brand-primary), var(--brand-secondary));
+    }
+    .hero .lead { max-width: 52rem; }
+
+    .btn-accent {
+      color: #17212b; background-color: var(--brand-accent);
+      border-color: var(--brand-accent); font-weight: 700;
+    }
+    .btn-accent:hover, .btn-accent:focus {
+      color: #17212b; background-color: #ffd36a; border-color: #ffd36a;
+    }
+    .btn-brand {
+      color: #fff; background-color: var(--brand-secondary);
+      border-color: var(--brand-secondary); font-weight: 700;
+    }
+    .btn-brand:hover, .btn-brand:focus {
+      color: #fff; background-color: #075650; border-color: #075650;
+    }
+
+    /* Shared content */
+    .section-padding { padding: 5rem 0; }
+    .section-muted { background-color: var(--surface); }
+    .process-card, .feature-card, .product-card, .metric-card {
+      height: 100%; border: 0;
+      box-shadow: 0 .5rem 1.5rem rgba(18, 58, 99, .1);
+    }
+    .process-card { border-top: 5px solid var(--brand-secondary); }
+    .feature-card { border-left: 5px solid var(--brand-accent); }
+    .step-number {
+      display: inline-grid; width: 2.5rem; height: 2.5rem; margin-bottom: 1rem;
+      color: #fff; background-color: var(--brand-secondary); border-radius: 50%;
+      place-items: center; font-weight: 700;
+    }
+    .status-panel { border-left: 5px solid var(--brand-accent); background: #fff; }
+    .badge-improved { color: #fff; background-color: var(--success); }
+
+    /* NEW FEATURE 1: Product customization catalog and design upload */
+    .product-card { overflow: hidden; }
+    .product-visual {
+      display: grid; min-height: 13rem; place-items: center;
+      color: var(--brand-primary); background: linear-gradient(145deg, #eef5fb, #dce9f3);
+    }
+    .product-icon { font-size: 4.5rem; line-height: 1; }
+    .product-price { color: var(--brand-primary); font-size: 1.5rem; font-weight: 800; }
+    .customizer-panel {
+      background: #fff; border: 1px solid #d9e2ec; border-radius: .75rem;
+      box-shadow: 0 .5rem 1.5rem rgba(18, 58, 99, .08);
+    }
+    .upload-zone {
+      padding: 1.25rem; border: 2px dashed #7b8794; border-radius: .5rem;
+      background: var(--surface);
+    }
+    .design-preview {
+      display: none; width: 100%; max-width: 19rem; max-height: 15rem;
+      margin: 1rem auto 0; object-fit: contain; border: 1px solid #bcccdc;
+      border-radius: .5rem; background: #fff;
+    }
+    .design-preview.is-visible { display: block; }
+    .color-swatch { display: inline-block; width: 1rem; height: 1rem; border: 1px solid #52606d; border-radius: 50%; vertical-align: -.1rem; }
+
+    /* NEW FEATURE 2: Client-side shopping cart */
+    .cart-line { border-bottom: 1px solid #d9e2ec; }
+    .cart-line:last-child { border-bottom: 0; }
+    .cart-empty { color: var(--muted); text-align: center; padding: 2rem 1rem; }
+    .quantity-control { max-width: 5.5rem; }
+    .cart-total { color: var(--brand-primary); font-size: 1.35rem; font-weight: 800; }
+
+    /* Preserved Draft 2 features */
+    .calendar-panel, .tracker-shell {
+      background: #fff; border: 1px solid #d9e2ec; border-radius: .75rem;
+      box-shadow: 0 .5rem 1.5rem rgba(18, 58, 99, .08);
+    }
+    .appointment-summary { display: none; border-left: 5px solid var(--success); background: #effaf3; }
+    .appointment-summary.is-visible { display: block; }
+    .metric-card { border-top: 4px solid var(--brand-primary); }
+    .metric-value { color: var(--brand-primary); font-size: 2rem; font-weight: 800; }
+    .table thead th { color: #fff; background: var(--brand-primary); white-space: nowrap; }
+    .status-badge {
+      display: inline-block; padding: .35rem .65rem; border-radius: 999px;
+      font-size: .875rem; font-weight: 700; white-space: nowrap;
+    }
+    .status-review { color: #3b2a00; background: #ffe39a; }
+    .status-progress { color: #073763; background: #cfe8ff; }
+    .status-ready { color: #124e2b; background: #cdeed9; }
+    .status-completed { color: #fff; background: #355267; }
+    .tracker-message { min-height: 1.5rem; }
+    .privacy-note { border-left: 5px solid var(--brand-accent); background: var(--warning-surface); }
+
+    .contact-link { color: var(--brand-primary); font-weight: 700; }
+    footer { color: #fff; background: #0a2540; }
+    footer a { color: #ffe39a; }
+    footer a:hover, footer a:focus { color: #fff; }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      .navbar, .hero, #products, #tracker, #updates, #contact, footer,
+      #appointmentForm, .btn { display: none !important; }
+      #appointments { padding: 0; }
+      .appointment-summary { display: block !important; border: 1px solid #000; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Primary navigation -->
+  <nav class="navbar navbar-expand-xl navbar-dark sticky-top" aria-label="Primary navigation">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">Retail Service Desk</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavigation">
+        <ul class="navbar-nav ms-auto align-items-xl-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#appointments">Appointments</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tracker">Track Request</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-xl-2 mt-2 mt-xl-0">
+            <button class="btn btn-accent cart-button" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartPanel" aria-controls="cartPanel">
+              Cart (<span id="cartCount">0</span>)
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- Hero section: core information from Draft 1 is retained -->
+    <header id="home" class="hero">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <p class="text-uppercase fw-bold mb-2">Custom products, orders and returns</p>
+            <h1 class="display-4 fw-bold">Create personalized apparel in one guided process</h1>
+            <p class="lead mt-3">Our retail team processes custom orders and returns through a staff-assisted workflow. Customers can now choose a T-shirt, hoodie, or hat, upload a design, add configured products to a cart, schedule service, and track requests from one responsive page.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a class="btn btn-accent btn-lg" href="#products">Customize a product</a>
+              <a class="btn btn-outline-light btn-lg" href="#tracker">Track a request</a>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="p-4 rounded-3 bg-white text-dark shadow">
+              <h2 class="h4">Before you begin</h2>
+              <p class="mb-2">Have the following ready:</p>
+              <ul class="mb-0">
+                <li>Your product, size, color, and quantity</li>
+                <li>A PNG, JPG, or SVG design file</li>
+                <li>Order, receipt, or request number for follow-up</li>
+                <li>Contact details and required date</li>
+                <li>Return reason, if applicable</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- About the process section retained from Draft 1 -->
+    <section id="about" class="section-padding" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7">
+            <h2 id="about-heading" class="display-6 fw-bold">About the process</h2>
+            <p>This process is used by <strong>retail customers</strong> who want to create a personalized product, place or check a custom order, or return an eligible item. It gives customers one consistent set of steps while helping staff collect product specifications and purchase information.</p>
+            <p>The original process was largely manual. Requests could arrive in person, by phone, or by email, and staff recorded details before confirming the next action. The improved process adds guided product configuration, design upload, a cart, appointment scheduling, and request tracking to reduce missing information and repeated conversations.</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="status-panel p-4 rounded-3 shadow-sm">
+              <h3 class="h4">Improved process status</h3>
+              <p><span class="badge badge-improved rounded-pill px-3 py-2">Customization and cart enabled</span></p>
+              <p class="mb-0">Customers assemble a complete custom-order request before staff review. Staff still confirm artwork suitability, availability, pricing, production timing, return eligibility, and final resolution.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Current workflow retained and expanded -->
+    <section id="process" class="section-padding section-muted" aria-labelledby="process-heading">
+      <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width:48rem">
+          <h2 id="process-heading" class="display-6 fw-bold">Custom order and return process</h2>
+          <p class="text-secondary">Customers configure products first. A retail team member then reviews the design and confirms the final action.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-xl-3"><article class="card process-card"><div class="card-body p-4"><span class="step-number" aria-hidden="true">1</span><h3 class="h5">Choose and customize</h3><p class="mb-0">Select a T-shirt, hoodie, or hat, then choose size, color, quantity, and design placement.</p></div></article></div>
+          <div class="col-md-6 col-xl-3"><article class="card process-card"><div class="card-body p-4"><span class="step-number" aria-hidden="true">2</span><h3 class="h5">Upload your design</h3><p class="mb-0">Add an accepted image file and preview it before adding the configured product to the cart.</p></div></article></div>
+          <div class="col-md-6 col-xl-3"><article class="card process-card"><div class="card-body p-4"><span class="step-number" aria-hidden="true">3</span><h3 class="h5">Review your cart</h3><p class="mb-0">Check product options, change quantities, remove items, and submit a custom-order request.</p></div></article></div>
+          <div class="col-md-6 col-xl-3"><article class="card process-card"><div class="card-body p-4"><span class="step-number" aria-hidden="true">4</span><h3 class="h5">Staff review and completion</h3><p class="mb-0">Staff review artwork and availability, then confirm production, pickup, delivery, exchange, refund, or another resolution.</p></div></article></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW FEATURE 1: Product catalog plus design-upload customizer -->
+    <section id="products" class="section-padding" aria-labelledby="products-heading">
+      <div class="container">
+        <div class="row g-4 align-items-end mb-5">
+          <div class="col-lg-7">
+            <p class="text-uppercase fw-bold text-success mb-2">New feature 1</p>
+            <h2 id="products-heading" class="display-6 fw-bold">Products and design upload</h2>
+            <p class="mb-0">Choose a product, configure its options, and preview your uploaded design. This standardizes the details staff receive and reduces follow-up for missing specifications.</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="card feature-card"><div class="card-body p-4">
+              <h3 class="h5">How this improves the process</h3>
+              <p class="mb-0">One guided form connects product selection and artwork submission, making custom requests more complete, accurate, and easier for staff to review.</p>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+          <div class="col-md-4">
+            <article class="card product-card">
+              <div class="product-visual" aria-hidden="true"><span class="product-icon">T</span></div>
+              <div class="card-body p-4"><h3 class="h4">Custom T-shirt</h3><p>Soft cotton-blend shirt with front, back, or pocket-area printing.</p><p class="product-price">From $18.00</p><button class="btn btn-brand choose-product" type="button" data-product="T-shirt">Customize T-shirt</button></div>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="card product-card">
+              <div class="product-visual" aria-hidden="true"><span class="product-icon">H</span></div>
+              <div class="card-body p-4"><h3 class="h4">Custom Hoodie</h3><p>Warm pullover hoodie with front, back, or left-chest decoration.</p><p class="product-price">From $38.00</p><button class="btn btn-brand choose-product" type="button" data-product="Hoodie">Customize Hoodie</button></div>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="card product-card">
+              <div class="product-visual" aria-hidden="true"><span class="product-icon">CAP</span></div>
+              <div class="card-body p-4"><h3 class="h4">Custom Hat</h3><p>Adjustable structured hat with front or side decoration.</p><p class="product-price">From $16.00</p><button class="btn btn-brand choose-product" type="button" data-product="Hat">Customize Hat</button></div>
+            </article>
+          </div>
+        </div>
+
+        <div id="customizer" class="customizer-panel p-4 p-lg-5" tabindex="-1">
+          <h3 class="h2">Build your custom product</h3>
+          <p>Required fields are marked with an asterisk.</p>
+          <form id="customProductForm" novalidate>
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="productType" class="form-label">Product <span aria-hidden="true">*</span></label>
+                    <select id="productType" class="form-select" required>
+                      <option value="">Select a product</option><option>T-shirt</option><option>Hoodie</option><option>Hat</option>
+                    </select><div class="invalid-feedback">Select a product.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="productSize" class="form-label">Size <span aria-hidden="true">*</span></label>
+                    <select id="productSize" class="form-select" required></select><div class="invalid-feedback">Select a size.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="productColor" class="form-label">Color <span aria-hidden="true">*</span></label>
+                    <select id="productColor" class="form-select" required>
+                      <option value="">Select a color</option><option>Black</option><option>White</option><option>Navy</option><option>Red</option><option>Forest Green</option>
+                    </select><div class="invalid-feedback">Select a color.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="designPlacement" class="form-label">Design placement <span aria-hidden="true">*</span></label>
+                    <select id="designPlacement" class="form-select" required></select><div class="invalid-feedback">Select a placement.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="productQuantity" class="form-label">Quantity <span aria-hidden="true">*</span></label>
+                    <input id="productQuantity" class="form-control" type="number" min="1" max="50" value="1" required>
+                    <div class="invalid-feedback">Enter a quantity from 1 to 50.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="customText" class="form-label">Optional printed text</label>
+                    <input id="customText" class="form-control" type="text" maxlength="40" placeholder="Up to 40 characters">
+                  </div>
+                  <div class="col-12">
+                    <label for="orderNotes" class="form-label">Production notes</label>
+                    <textarea id="orderNotes" class="form-control" rows="3" maxlength="300" aria-describedby="productionHelp"></textarea>
+                    <div id="productionHelp" class="form-text">Describe placement or color preferences. Do not include payment details.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-5">
+                <div class="upload-zone">
+                  <label for="designFile" class="form-label fw-bold">Upload your design <span aria-hidden="true">*</span></label>
+                  <input id="designFile" class="form-control" type="file" accept=".png,.jpg,.jpeg,.svg,image/png,image/jpeg,image/svg+xml" required aria-describedby="fileHelp">
+                  <div class="invalid-feedback">Upload a PNG, JPG, or SVG design.</div>
+                  <div id="fileHelp" class="form-text">PNG, JPG, or SVG only, up to 5 MB. Upload only artwork you own or are authorized to use.</div>
+                  <img id="designPreview" class="design-preview" alt="Preview of uploaded custom design">
+                  <p id="fileMessage" class="small mt-2 mb-0" role="status" aria-live="polite"></p>
+                </div>
+                <div class="mt-3 p-3 rounded-3 bg-light">
+                  <strong>Estimated item price:</strong> <span id="estimatedPrice">Select a product</span>
+                  <p class="small mb-0 mt-1">Final pricing and artwork suitability are confirmed by staff.</p>
+                </div>
+              </div>
+
+              <div class="col-12 d-flex flex-wrap gap-2">
+                <button class="btn btn-accent btn-lg" type="submit">Add customized item to cart</button>
+                <button class="btn btn-outline-secondary" type="reset">Reset customization</button>
+              </div>
+            </div>
+          </form>
+          <p id="customizerMessage" class="mt-3 mb-0 fw-bold" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Existing appointment calendar preserved from Draft 2 -->
+    <section id="appointments" class="section-padding section-muted" aria-labelledby="appointments-heading">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-5">
+            <h2 id="appointments-heading" class="display-6 fw-bold">Service appointment calendar</h2>
+            <p>Reserve a time for a design consultation, pickup, or return review. This helps staff prepare records, product samples, and return information.</p>
+            <div class="card feature-card mt-4"><div class="card-body p-4"><h3 class="h5">Process benefit</h3><p class="mb-0">Scheduling reduces telephone coordination and store waiting while collecting the visit purpose consistently.</p></div></div>
+          </div>
+          <div class="col-lg-7">
+            <div class="calendar-panel p-4 p-md-5">
+              <form id="appointmentForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6"><label for="appointmentName" class="form-label">Full name *</label><input class="form-control" id="appointmentName" type="text" autocomplete="name" required><div class="invalid-feedback">Enter your full name.</div></div>
+                  <div class="col-md-6"><label for="appointmentEmail" class="form-label">Email address *</label><input class="form-control" id="appointmentEmail" type="email" autocomplete="email" required><div class="invalid-feedback">Enter a valid email address.</div></div>
+                  <div class="col-md-6"><label for="appointmentType" class="form-label">Appointment type *</label><select class="form-select" id="appointmentType" required><option value="">Select a service</option><option>Design consultation</option><option>Custom order pickup</option><option>Return or exchange review</option><option>Order issue follow-up</option></select><div class="invalid-feedback">Select an appointment type.</div></div>
+                  <div class="col-md-6"><label for="referenceNumber" class="form-label">Order or request number</label><input class="form-control" id="referenceNumber" type="text" maxlength="20" placeholder="Example: CO-1042"></div>
+                  <div class="col-md-6"><label for="appointmentDate" class="form-label">Preferred date *</label><input class="form-control" id="appointmentDate" type="date" required><div class="invalid-feedback">Choose an available date.</div></div>
+                  <div class="col-md-6"><label for="appointmentTime" class="form-label">Preferred time *</label><select class="form-select" id="appointmentTime" required><option value="">Select a time</option><option>9:00 AM</option><option>10:30 AM</option><option>12:00 PM</option><option>2:00 PM</option><option>3:30 PM</option><option>5:00 PM</option></select><div class="invalid-feedback">Select an appointment time.</div></div>
+                  <div class="col-12"><label for="appointmentNotes" class="form-label">Brief notes</label><textarea class="form-control" id="appointmentNotes" rows="3" maxlength="300"></textarea><div class="form-text">Do not include payment card details or sensitive information.</div></div>
+                  <div class="col-12 d-flex gap-2"><button class="btn btn-brand" type="submit">Reserve appointment</button><button class="btn btn-outline-secondary" type="reset">Clear form</button></div>
+                </div>
+              </form>
+              <div id="appointmentSummary" class="appointment-summary mt-4 p-4 rounded-3" role="status" aria-live="polite" tabindex="-1"><h3 class="h5">Appointment reserved</h3><p id="appointmentSummaryText" class="mb-3"></p><button id="printAppointment" class="btn btn-outline-success btn-sm" type="button">Print summary</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Existing searchable status tracker preserved from Draft 2 -->
+    <section id="tracker" class="section-padding" aria-labelledby="tracker-heading">
+      <div class="container">
+        <div class="row g-4 align-items-end mb-4">
+          <div class="col-lg-7"><h2 id="tracker-heading" class="display-6 fw-bold">Searchable request status tracker</h2><p class="mb-0">Search demonstration records by request number, customer, request type, or status.</p></div>
+          <div class="col-lg-5"><div class="card feature-card"><div class="card-body p-4"><h3 class="h5">Process benefit</h3><p class="mb-0">A single status view reduces routine calls and helps identify reviews, active work, pickups, and completed requests.</p></div></div></div>
+        </div>
+        <div class="row g-3 mb-4" aria-label="Request summary">
+          <div class="col-6 col-lg-3"><div class="card metric-card"><div class="card-body"><div id="totalCount" class="metric-value">0</div><div>Total shown</div></div></div></div>
+          <div class="col-6 col-lg-3"><div class="card metric-card"><div class="card-body"><div id="reviewCount" class="metric-value">0</div><div>Under review</div></div></div></div>
+          <div class="col-6 col-lg-3"><div class="card metric-card"><div class="card-body"><div id="activeCount" class="metric-value">0</div><div>In progress</div></div></div></div>
+          <div class="col-6 col-lg-3"><div class="card metric-card"><div class="card-body"><div id="readyCount" class="metric-value">0</div><div>Ready</div></div></div></div>
+        </div>
+        <div class="tracker-shell p-4 p-md-5">
+          <div class="row g-3 mb-3">
+            <div class="col-lg-7"><label for="trackerSearch" class="form-label">Search requests</label><input class="form-control" id="trackerSearch" type="search" placeholder="Try CO-1042, Jordan, return, or ready" autocomplete="off"><div class="form-text">Sample data is used for this client-side demonstration.</div></div>
+            <div class="col-lg-3"><label for="statusFilter" class="form-label">Filter by status</label><select class="form-select" id="statusFilter"><option value="all">All statuses</option><option>Under review</option><option>In progress</option><option>Ready for pickup</option><option>Completed</option></select></div>
+            <div class="col-lg-2 d-flex align-items-end"><button id="clearTracker" class="btn btn-outline-secondary w-100" type="button">Clear filters</button></div>
+          </div>
+          <p id="trackerMessage" class="tracker-message mb-2" role="status" aria-live="polite"></p>
+          <div class="table-responsive"><table class="table table-striped table-hover align-middle mb-0"><caption class="visually-hidden">Custom order and return request statuses</caption><thead><tr><th scope="col">Request</th><th scope="col">Customer</th><th scope="col">Type</th><th scope="col">Submitted</th><th scope="col">Status</th><th scope="col">Next step</th></tr></thead><tbody id="requestTableBody"></tbody></table></div>
+          <div class="privacy-note p-3 rounded-3 mt-4"><strong>Privacy note:</strong> A production tracker should require customer verification and show only necessary information. These records are fictional and stored only in this page.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Current information retained from Draft 1 -->
+    <section id="updates" class="section-padding section-muted" aria-labelledby="updates-heading">
+      <div class="container"><div class="row g-4">
+        <div class="col-lg-5"><h2 id="updates-heading" class="display-6 fw-bold">Current information</h2><p>Product customization, cart, appointment, and tracking functions are client-side demonstrations. A production version would connect to approved inventory, artwork, scheduling, payment, and order-management systems.</p></div>
+        <div class="col-lg-7"><div class="accordion" id="updatesAccordion">
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#updateOne" aria-expanded="true" aria-controls="updateOne">Custom product requests</button></h3><div id="updateOne" class="accordion-collapse collapse show" data-bs-parent="#updatesAccordion"><div class="accordion-body">Artwork, product availability, specifications, pricing, and timing are confirmed after staff review. Adding an item to the cart does not reserve stock or begin production.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#updateTwo" aria-expanded="false" aria-controls="updateTwo">Return requests</button></h3><div id="updateTwo" class="accordion-collapse collapse" data-bs-parent="#updatesAccordion"><div class="accordion-body">Bring the item and proof of purchase when possible. Personalized items may have different return conditions. Staff confirm eligibility, refund method, and exchange options.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#updateThree" aria-expanded="false" aria-controls="updateThree">Design requirements</button></h3><div id="updateThree" class="accordion-collapse collapse" data-bs-parent="#updatesAccordion"><div class="accordion-body">Customers must own or have permission to use uploaded artwork. Staff may request a higher-resolution file or recommend a different placement before production.</div></div></div>
+        </div></div>
+      </div></div>
+    </section>
+
+    <!-- Contact section retained from Draft 1 -->
+    <section id="contact" class="section-padding" aria-labelledby="contact-heading">
+      <div class="container text-center"><h2 id="contact-heading" class="display-6 fw-bold">Need help with a custom product or return?</h2><p class="mx-auto" style="max-width:42rem">Contact the retail service team and include your order, receipt, or request number. Do not send payment card details or sensitive information by email.</p><p class="mb-1"><a class="contact-link" href="mailto:customerservice@example.com">customerservice@example.com</a></p><p><a class="contact-link" href="tel:+15550142000">+1 (555) 014-2000</a></p></div>
+    </section>
+  </main>
+
+  <!-- NEW FEATURE 2: Cart opens from the persistent navigation button -->
+  <aside class="offcanvas offcanvas-end" tabindex="-1" id="cartPanel" aria-labelledby="cartTitle">
+    <div class="offcanvas-header"><h2 class="offcanvas-title h4" id="cartTitle">Your custom product cart</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close cart"></button></div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartItems" aria-live="polite"></div>
+      <div class="mt-auto pt-4">
+        <div class="d-flex justify-content-between mb-3"><span class="fw-bold">Estimated total</span><span id="cartTotal" class="cart-total">$0.00</span></div>
+        <p class="small text-secondary">Taxes, production charges, availability, and final pricing are confirmed after staff review.</p>
+        <button id="submitOrder" class="btn btn-brand w-100" type="button" disabled>Submit custom-order request</button>
+        <button id="clearCart" class="btn btn-outline-danger w-100 mt-2" type="button" disabled>Clear cart</button>
+        <p id="cartMessage" class="mt-3 mb-0" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site footer -->
+  <footer class="py-4"><div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3"><p class="mb-0">&copy; <span id="currentYear"></span> Retail Service Desk</p><nav aria-label="Footer navigation"><a class="me-3" href="#about">About</a><a class="me-3" href="#contact">Contact</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></nav></div></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    'use strict';
+
+    // General page behavior
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    document.querySelectorAll('#mainNavigation .nav-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        const menu = bootstrap.Collapse.getInstance(document.getElementById('mainNavigation'));
+        if (menu) menu.hide();
+      });
+    });
+
+    // NEW FEATURE 1: Product options, artwork validation, and local image preview.
+    const productData = {
+      'T-shirt': { price: 18, sizes: ['Small', 'Medium', 'Large', 'XL', '2XL'], placements: ['Front center', 'Back center', 'Left chest'] },
+      'Hoodie': { price: 38, sizes: ['Small', 'Medium', 'Large', 'XL', '2XL'], placements: ['Front center', 'Back center', 'Left chest'] },
+      'Hat': { price: 16, sizes: ['Adjustable', 'Small/Medium', 'Large/XL'], placements: ['Front', 'Left side', 'Right side'] }
+    };
+    const form = document.getElementById('customProductForm');
+    const productType = document.getElementById('productType');
+    const productSize = document.getElementById('productSize');
+    const productColor = document.getElementById('productColor');
+    const placement = document.getElementById('designPlacement');
+    const quantity = document.getElementById('productQuantity');
+    const designFile = document.getElementById('designFile');
+    const designPreview = document.getElementById('designPreview');
+    const fileMessage = document.getElementById('fileMessage');
+    const customizerMessage = document.getElementById('customizerMessage');
+    const estimatedPrice = document.getElementById('estimatedPrice');
+    let previewUrl = '';
+
+    function fillSelect(select, label, values) {
+      select.textContent = '';
+      const prompt = document.createElement('option');
+      prompt.value = ''; prompt.textContent = label; select.appendChild(prompt);
+      values.forEach(function (value) {
+        const option = document.createElement('option'); option.value = value; option.textContent = value; select.appendChild(option);
+      });
+    }
+
+    function updateProductOptions() {
+      const data = productData[productType.value];
+      fillSelect(productSize, 'Select a size', data ? data.sizes : []);
+      fillSelect(placement, 'Select a placement', data ? data.placements : []);
+      estimatedPrice.textContent = data ? '$' + data.price.toFixed(2) + ' each before final review' : 'Select a product';
+    }
+
+    document.querySelectorAll('.choose-product').forEach(function (button) {
+      button.addEventListener('click', function () {
+        productType.value = button.dataset.product;
+        updateProductOptions();
+        document.getElementById('customizer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('customizer').focus({ preventScroll: true });
+      });
+    });
+    productType.addEventListener('change', updateProductOptions);
+    updateProductOptions();
+
+    designFile.addEventListener('change', function () {
+      designFile.setCustomValidity(''); fileMessage.textContent = '';
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      designPreview.classList.remove('is-visible'); designPreview.removeAttribute('src');
+      const file = designFile.files[0];
+      if (!file) return;
+      const allowed = ['image/png', 'image/jpeg', 'image/svg+xml'];
+      if (!allowed.includes(file.type) || file.size > 5 * 1024 * 1024) {
+        designFile.setCustomValidity('Choose a PNG, JPG, or SVG file no larger than 5 MB.');
+        fileMessage.textContent = 'This file cannot be used. Choose a PNG, JPG, or SVG file no larger than 5 MB.';
+        return;
+      }
+      previewUrl = URL.createObjectURL(file);
+      designPreview.src = previewUrl;
+      designPreview.classList.add('is-visible');
+      fileMessage.textContent = file.name + ' is ready to add to your customized product.';
+    });
+
+    // NEW FEATURE 2: Cart state is maintained in the browser for this page session.
+    let cart = [];
+    let nextCartId = 1;
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+    const cartMessage = document.getElementById('cartMessage');
+    const clearCart = document.getElementById('clearCart');
+    const submitOrder = document.getElementById('submitOrder');
+
+    function renderCart() {
+      cartItems.textContent = '';
+      if (!cart.length) {
+        const empty = document.createElement('p'); empty.className = 'cart-empty'; empty.textContent = 'Your cart is empty. Customize a product to begin.'; cartItems.appendChild(empty);
+      }
+      let count = 0; let total = 0;
+      cart.forEach(function (item) {
+        count += item.quantity; total += item.price * item.quantity;
+        const line = document.createElement('div'); line.className = 'cart-line py-3';
+        const title = document.createElement('h3'); title.className = 'h6 mb-1'; title.textContent = item.product + ' - ' + item.color + ', ' + item.size; line.appendChild(title);
+        const detail = document.createElement('p'); detail.className = 'small mb-2'; detail.textContent = item.placement + ' | Design: ' + item.designName + (item.customText ? ' | Text: ' + item.customText : ''); line.appendChild(detail);
+        const controls = document.createElement('div'); controls.className = 'd-flex align-items-center justify-content-between gap-2';
+        const quantityLabel = document.createElement('label'); quantityLabel.className = 'small'; quantityLabel.textContent = 'Quantity ';
+        const quantityInput = document.createElement('input'); quantityInput.className = 'form-control form-control-sm quantity-control d-inline-block'; quantityInput.type = 'number'; quantityInput.min = '1'; quantityInput.max = '50'; quantityInput.value = item.quantity; quantityInput.setAttribute('aria-label', 'Quantity for ' + item.product);
+        quantityInput.addEventListener('change', function () { item.quantity = Math.max(1, Math.min(50, Number(quantityInput.value) || 1)); renderCart(); });
+        quantityLabel.appendChild(quantityInput); controls.appendChild(quantityLabel);
+        const price = document.createElement('span'); price.className = 'fw-bold'; price.textContent = '$' + (item.price * item.quantity).toFixed(2); controls.appendChild(price);
+        const remove = document.createElement('button'); remove.className = 'btn btn-sm btn-outline-danger'; remove.type = 'button'; remove.textContent = 'Remove'; remove.setAttribute('aria-label', 'Remove ' + item.product + ' from cart');
+        remove.addEventListener('click', function () { cart = cart.filter(function (entry) { return entry.id !== item.id; }); cartMessage.textContent = item.product + ' removed from cart.'; renderCart(); });
+        controls.appendChild(remove); line.appendChild(controls); cartItems.appendChild(line);
+      });
+      cartCount.textContent = count; cartTotal.textContent = '$' + total.toFixed(2);
+      clearCart.disabled = cart.length === 0; submitOrder.disabled = cart.length === 0;
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
+      const file = designFile.files[0];
+      if (!file || designFile.validationMessage) { form.classList.add('was-validated'); return; }
+      const data = productData[productType.value];
+      cart.push({ id: nextCartId++, product: productType.value, size: productSize.value, color: productColor.value, placement: placement.value, quantity: Number(quantity.value), price: data.price, designName: file.name, customText: document.getElementById('customText').value.trim(), notes: document.getElementById('orderNotes').value.trim() });
+      renderCart();
+      customizerMessage.textContent = productType.value + ' added to the cart. Use the Cart button to review it.';
+      form.classList.remove('was-validated');
+    });
+
+    form.addEventListener('reset', function () {
+      setTimeout(function () { updateProductOptions(); form.classList.remove('was-validated'); customizerMessage.textContent = ''; fileMessage.textContent = ''; designFile.setCustomValidity(''); if (previewUrl) URL.revokeObjectURL(previewUrl); previewUrl = ''; designPreview.classList.remove('is-visible'); designPreview.removeAttribute('src'); }, 0);
+    });
+
+    clearCart.addEventListener('click', function () { cart = []; cartMessage.textContent = 'Cart cleared.'; renderCart(); });
+    submitOrder.addEventListener('click', function () {
+      if (!cart.length) return;
+      const reference = 'CR-' + String(Date.now()).slice(-6);
+      cartMessage.textContent = 'Request ' + reference + ' created for staff review. No payment has been collected.';
+      cart = []; renderCart();
+    });
+    renderCart();
+
+    // Preserved appointment calendar functionality.
+    const appointmentForm = document.getElementById('appointmentForm');
+    const appointmentDate = document.getElementById('appointmentDate');
+    const appointmentSummary = document.getElementById('appointmentSummary');
+    const localToday = new Date(new Date().getTime() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
+    appointmentDate.min = localToday;
+    appointmentForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (appointmentDate.value && new Date(appointmentDate.value + 'T12:00:00').getDay() === 0) appointmentDate.setCustomValidity('Appointments are not available on Sundays.'); else appointmentDate.setCustomValidity('');
+      if (!appointmentForm.checkValidity()) { appointmentForm.classList.add('was-validated'); return; }
+      const dateText = new Intl.DateTimeFormat('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(appointmentDate.value + 'T12:00:00'));
+      const ref = document.getElementById('referenceNumber').value.trim();
+      document.getElementById('appointmentSummaryText').textContent = document.getElementById('appointmentName').value.trim() + ', your ' + document.getElementById('appointmentType').value.toLowerCase() + ' is reserved for ' + dateText + ' at ' + document.getElementById('appointmentTime').value + (ref ? '. Reference: ' + ref + '.' : '.');
+      appointmentSummary.classList.add('is-visible'); appointmentSummary.focus(); appointmentForm.classList.remove('was-validated');
+    });
+    appointmentDate.addEventListener('change', function () { appointmentDate.setCustomValidity(''); });
+    appointmentForm.addEventListener('reset', function () { appointmentForm.classList.remove('was-validated'); appointmentDate.setCustomValidity(''); appointmentSummary.classList.remove('is-visible'); });
+    document.getElementById('printAppointment').addEventListener('click', function () { window.print(); });
+
+    // Preserved searchable status tracker functionality.
+    const requests = [
+      { id:'CO-1042', customer:'Jordan Lee', type:'Custom T-shirt', submitted:'Oct 21, 2026', status:'In progress', nextStep:'Production estimate: Nov 4' },
+      { id:'RT-2081', customer:'Morgan Reed', type:'Return', submitted:'Oct 23, 2026', status:'Under review', nextStep:'Receipt and item review' },
+      { id:'CO-1048', customer:'Taylor Kim', type:'Custom Hoodie', submitted:'Oct 24, 2026', status:'Ready for pickup', nextStep:'Bring photo identification' },
+      { id:'RT-2086', customer:'Avery Patel', type:'Exchange', submitted:'Oct 25, 2026', status:'Completed', nextStep:'Exchange issued Oct 27' },
+      { id:'CO-1051', customer:'Casey Brown', type:'Custom Hat', submitted:'Oct 27, 2026', status:'Under review', nextStep:'Confirm design placement' },
+      { id:'RT-2090', customer:'Riley Garcia', type:'Return', submitted:'Oct 28, 2026', status:'In progress', nextStep:'Refund processing' }
+    ];
+    const trackerSearch = document.getElementById('trackerSearch');
+    const statusFilter = document.getElementById('statusFilter');
+    const requestTableBody = document.getElementById('requestTableBody');
+    function statusClass(status) { return { 'Under review':'status-review', 'In progress':'status-progress', 'Ready for pickup':'status-ready', 'Completed':'status-completed' }[status] || 'status-completed'; }
+    function renderRequests() {
+      const term = trackerSearch.value.trim().toLowerCase(); const selected = statusFilter.value;
+      const filtered = requests.filter(function (request) { return Object.values(request).join(' ').toLowerCase().includes(term) && (selected === 'all' || request.status === selected); });
+      requestTableBody.textContent = '';
+      filtered.forEach(function (request) {
+        const row = document.createElement('tr');
+        [request.id, request.customer, request.type, request.submitted].forEach(function (value, index) { const cell = document.createElement(index === 0 ? 'th' : 'td'); if (index === 0) cell.scope = 'row'; cell.textContent = value; row.appendChild(cell); });
+        const statusCell = document.createElement('td'); const badge = document.createElement('span'); badge.className = 'status-badge ' + statusClass(request.status); badge.textContent = request.status; statusCell.appendChild(badge); row.appendChild(statusCell);
+        const next = document.createElement('td'); next.textContent = request.nextStep; row.appendChild(next); requestTableBody.appendChild(row);
+      });
+      if (!filtered.length) { const row = document.createElement('tr'); const cell = document.createElement('td'); cell.colSpan = 6; cell.className = 'text-center py-4'; cell.textContent = 'No matching requests. Check the reference number or clear the filters.'; row.appendChild(cell); requestTableBody.appendChild(row); }
+      document.getElementById('trackerMessage').textContent = filtered.length + (filtered.length === 1 ? ' request matches your search.' : ' requests match your search.');
+      document.getElementById('totalCount').textContent = filtered.length;
+      document.getElementById('reviewCount').textContent = filtered.filter(function (r) { return r.status === 'Under review'; }).length;
+      document.getElementById('activeCount').textContent = filtered.filter(function (r) { return r.status === 'In progress'; }).length;
+      document.getElementById('readyCount').textContent = filtered.filter(function (r) { return r.status === 'Ready for pickup'; }).length;
+    }
+    trackerSearch.addEventListener('input', renderRequests); statusFilter.addEventListener('change', renderRequests);
+    document.getElementById('clearTracker').addEventListener('click', function () { trackerSearch.value = ''; statusFilter.value = 'all'; renderRequests(); trackerSearch.focus(); });
+    renderRequests();
+  </script>
+</body>
+</html>
