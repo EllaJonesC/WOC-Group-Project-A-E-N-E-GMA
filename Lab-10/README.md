@@ -1,4 +1,4 @@
-# Lab 10: IS Collaboration with Google Drive & Gemini AI
+# Lab 10: AI Strategy and Outsourcing Decision
 
 ## Project Track
 
@@ -6,16 +6,20 @@ Track A
 
 ## Overview
 
-This folder contains work for Lab 6.
+This folder contains work for Lab 10.
 
 ## Lab Focus
 
-AI-supported information systems and business collaboration.
+Build a proof-of-concept AI prototype using Google's Teachable Machine and give recommendations about the development and rollout of this new process.
 
 ## Lab Goal
 
-Work as a team to design an import business, use Gemini to support research and decision-making, and create a business process showing how information systems support the product from supplier to customer.
+Evaluate how AI and machine learning can create business value by improving organizational processes.
+Develop a proof-of-concept AI prototype using Google's Teachable Machine to assess the feasibility of an AI solution.
+Analyze the organizational resources, skills, and costs required to implement an AI initiative.
+Evaluate outsourcing options and recommend an appropriate staffing strategy for an AI project.
+Explain the managerial, ethical, and governance considerations involved in adopting AI within an organization.
 
 ## Files
 
-Lab 6 files and supporting materials will be stored in this folder.
+Lab 10 files and supporting materials will be stored in this folder.
