@@ -10,12 +10,15 @@ This folder contains work for Lab 7.
 
 ## Lab Focus
 
-SQL, relational databases, and AI-assisted database investigation.
+Building a Web Page with ChatGPT — Business Process Improvement
 
 ## Lab Goal
 
-Use AI to help generate and evaluate SQL queries while learning how relational databases, ERDs, and connected data can be used to investigate and solve problems.
+Describe a business process using inputs, activities, resources, outputs, and customers.
+Use ChatGPT as an information systems resource to create and improve a webpage.
+Identify process problems and recommend improvements to process structure, process resources, or both.
+Demonstrate continuous improvement through three versions of a working webpage.
 
 ## Files
 
-Lab 4 files and supporting materials will be stored in this folder.
+Lab 7 files and supporting materials will be stored in this folder.
