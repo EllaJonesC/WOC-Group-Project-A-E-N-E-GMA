@@ -21,7 +21,7 @@ Demonstrate continuous improvement through three versions of a working webpage.
 
 ## Files
 
-3 screenshots of each iteration of the website. 
-3 files with the html code for each iteration of the website. 
-AI Prompts. 
+3 screenshots of each iteration of the website<br>
+3 files with the html code for each iteration of the website<br>
+AI Prompts<br>
 Final lab submission doc
