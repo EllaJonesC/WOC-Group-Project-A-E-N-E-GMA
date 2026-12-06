@@ -19,14 +19,13 @@ Track A
 
 ## Semester Project Work
 
-This repository will contain work from the following six labs:
+This repository will contain work from the following five labs:
 
-1. Tableau Dashboard & Business Strategy
-2. Database Logic & Solution Concept
-3. Wix Prototype & Cloud Evaluation
-4. Vibe-Coding Backend Prototype
-5. Cybersecurity Risk Register
-6. Implementation & AI Governance Plan
+2. Tableau Dashboard & Business Strategy
+3. Thunkable App
+7. Vibe-Coding Prototype
+8. AI-Based Social Media Post Creation & Strategy
+10. Teachable Machine Prototype & Candidate Recommendations
 
 ## Final Deliverable
 
