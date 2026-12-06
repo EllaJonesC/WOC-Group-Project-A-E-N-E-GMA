@@ -6,7 +6,7 @@ Track A
 
 ## Overview
 
-This folder contains work for Lab 10.
+Evaluate how artificial intelligence (AI) can improve business processes, reduce costs, enhance customer experiences, and create new sources of business value.
 
 ## Lab Focus
 
@@ -22,4 +22,6 @@ Explain the managerial, ethical, and governance considerations involved in adopt
 
 ## Files
 
-Lab 10 files and supporting materials will be stored in this folder.
+3 screenshots of the teachable machine prototype
+3 screenshots of potential candidates to build this AI initiative
+1 final lab doc
