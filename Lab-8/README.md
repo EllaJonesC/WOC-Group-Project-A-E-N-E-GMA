@@ -6,7 +6,7 @@ Track A
 
 ## Overview
 
-This folder contains work for Lab 8.
+Design and build an AI-powered Social Media Assistant using a ChatGPT Project. Use organizational knowledge, reusable project instructions, and a structured user-input process to generate social media posts tailored to different audiences, platforms, tones, and marketing objectives..
 
 ## Lab Focus
 
@@ -14,8 +14,19 @@ To learn how Information Systems combine organizational knowledge, AI, and busin
 
 ## Lab Goal
 
-To design and build an AI-powered Social Media Assistant using a ChatGPT Project. Use organizational knowledge, reusable project instructions, and a structured user-input process to generate social media posts tailored to different audiences, platforms, tones, and marketing objectives.
+Explain how Social Media Information Systems (SMIS) support organizational strategy.
+Design an AI-enabled Social Media Information System that uses organizational knowledge to generate social media content.
+Apply prompt engineering techniques to improve AI-generated outputs.
+Evaluate how AI improves organizational processes and business value.
+Identify ethical, privacy, and governance considerations when deploying AI in organizations.
 
 ## Files
 
-Lab 8 files and supporting materials will be stored in this folder.
+1 screenshot of the business values prompt
+1 screenshot of the strategy prompt
+1 screenshot of the social media workflow diagram
+1 screenshot of the project plan
+1 screenshot of the revision of the knowledge base for the AI
+9  screenshots of the different post prompted by the user and created by AI
+1 final lab doc
+
