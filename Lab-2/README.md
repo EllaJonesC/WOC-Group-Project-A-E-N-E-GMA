@@ -22,4 +22,5 @@ The results of this lab will help inform the systems and solutions we develop in
 
 ## Files
 
-Lab 2 files and supporting materials will be stored in this folder.
+Tableau File
+Tableau Screenshots
