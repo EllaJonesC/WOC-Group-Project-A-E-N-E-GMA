@@ -6,7 +6,7 @@ Track A
 
 ## Overview
 
-This folder contains work for Lab 7.
+Explore how information systems improve business processes by increasing efficiency, effectiveness, communication, and integration.
 
 ## Lab Focus
 
@@ -21,4 +21,7 @@ Demonstrate continuous improvement through three versions of a working webpage.
 
 ## Files
 
-Lab 7 files and supporting materials will be stored in this folder.
+3 screenshots of each iteration of the website
+3 files with the html code for each iteration of the website
+AI Prompts 
+Final lab submission doc
