@@ -22,6 +22,6 @@ Explain the managerial, ethical, and governance considerations involved in adopt
 
 ## Files
 
-3 screenshots of the teachable machine prototype
-3 screenshots of potential candidates to build this AI initiative
+3 screenshots of the teachable machine prototype<br>
+3 screenshots of potential candidates to build this AI initiative<br>
 1 final lab doc
