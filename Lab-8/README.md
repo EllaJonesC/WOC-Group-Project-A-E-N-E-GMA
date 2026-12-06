@@ -22,11 +22,11 @@ Identify ethical, privacy, and governance considerations when deploying AI in or
 
 ## Files
 
-1 screenshot of the business values prompt
-1 screenshot of the strategy prompt
-1 screenshot of the social media workflow diagram
-1 screenshot of the project plan
-1 screenshot of the revision of the knowledge base for the AI
-9  screenshots of the different post prompted by the user and created by AI
+1 screenshot of the business values prompt<br>
+1 screenshot of the strategy prompt<br>
+1 screenshot of the social media workflow diagram<br>
+1 screenshot of the project plan<br>
+1 screenshot of the revision of the knowledge base for the AI<br>
+9  screenshots of the different post prompted by the user and created by AI<br>
 1 final lab doc
 
