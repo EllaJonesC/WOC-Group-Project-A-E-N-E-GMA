@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wasatch Outfitters Collective shared rental reservations and returns tracker.">
+  <title>WOC Rentals | Shared Gear Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <style>
+    :root { --pine: #123c32; --pine-dark: #0c2821; --sage: #dfe9dc; --sun: #f3b43f; --ink: #15211e; }
+    body { color: var(--ink); line-height: 1.6; }
+    .navbar { background: var(--pine); }
+    .navbar-brand, .nav-link { color: #fff !important; }
+    .nav-link:focus-visible, .btn:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .hero { background: linear-gradient(120deg, var(--pine-dark), var(--pine)); color: #fff; padding: 6rem 0 5rem; }
+    .eyebrow { color: var(--sun); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; font-size: .82rem; }
+    .btn-sun { background: var(--sun); border-color: var(--sun); color: #1d1d1d; font-weight: 700; }
+    .btn-sun:hover { background: #ffd171; border-color: #ffd171; color: #1d1d1d; }
+    .section-space { padding: 5rem 0; }
+    .soft-bg { background: var(--sage); }
+    .card { border: 0; box-shadow: 0 .25rem 1.25rem rgba(12, 40, 33, .10); height: 100%; }
+    .status { border-left: .4rem solid var(--pine); }
+    .status.warning { border-left-color: #9a5b00; }
+    .status.danger { border-left-color: #a92828; }
+    .table thead th { background: var(--pine); color: #fff; }
+    .badge-ready, .status-available { background: #1d6b44; }
+    .badge-repair, .status-repair { background: #915500; }
+    .status-reserved { background: #9a3d30; }
+    .tracker-count { color: var(--pine); font-weight: 700; }
+    .stage-step { position: relative; min-width: 5.7rem; text-align: center; font-size: .8rem; font-weight: 700; }
+    .stage-step::before { content: ''; display: block; width: 1.75rem; height: 1.75rem; margin: 0 auto .4rem; border-radius: 50%; background: #c9d4cf; border: 3px solid #fff; box-shadow: 0 0 0 1px #9aaca3; }
+    .stage-step.complete::before { background: #1d6b44; box-shadow: 0 0 0 1px #1d6b44; }
+    .stage-step.current::before { background: var(--sun); box-shadow: 0 0 0 1px #8a610d; }
+    .stage-line { height: .35rem; flex: 1; min-width: 1rem; margin-bottom: 1.9rem; background: #c9d4cf; }
+    .stage-line.complete { background: #1d6b44; }
+    .recommendation-icon { font-size: 2rem; line-height: 1; }
+    footer { background: var(--pine-dark); color: #fff; }
+    footer a { color: #fff; }
+  </style>
+</head>
+<body>
+  <!-- Primary navigation -->
+  <nav class="navbar navbar-expand-lg sticky-top" aria-label="Primary navigation">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">WOC <span class="fw-normal">Rentals</span></a>
+      <button class="navbar-toggler border-light" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav"><ul class="navbar-nav ms-auto gap-lg-2"><li class="nav-item"><a class="nav-link" href="#home">Home</a></li><li class="nav-item"><a class="nav-link" href="#about">About</a></li><li class="nav-item"><a class="nav-link" href="#tracker">Gear tracker</a></li><li class="nav-item"><a class="nav-link" href="#progress">Gear progress</a></li><li class="nav-item"><a class="nav-link" href="#recommend">Recommendations</a></li><li class="nav-item"><a class="nav-link" href="#reserve">Reserve</a></li><li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li></ul></div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Introductory hero -->
+    <section class="hero" id="home">
+      <div class="container"><div class="row align-items-center g-4"><div class="col-lg-8">
+        <p class="eyebrow mb-2">Wasatch Outfitters Collective</p>
+        <h1 class="display-4 fw-bold">Gear rentals, tracked across every store.</h1>
+        <p class="lead col-lg-10">WOC helps people get outside with rental gear from Downtown SLC, Sandy, and Park City. Check shared availability and reserve confidently in one place.</p>
+        <a class="btn btn-sun btn-lg mt-2" href="#recommend">Find my gear</a>
+      </div><div class="col-lg-4"><div class="bg-white text-dark p-4 rounded-3 shadow"><h2 class="h4">Need rental help?</h2><p class="mb-3">View live sample status before you reserve, then select the store where you will pick up.</p><a href="#contact" class="fw-bold">Store contacts and hours</a></div></div></div></div>
+    </section>
+
+    <!-- Who uses the process and why -->
+    <section class="section-space" id="about"><div class="container"><div class="row g-5 align-items-center"><div class="col-lg-5"><p class="eyebrow text-success">About the process</p><h2 class="display-6 fw-bold">Simple service, now with shared visibility.</h2><p>Customers reserve equipment online, by phone, or in person. Store associates can see the same gear status at every location, prepare the gear, and update it when it is returned.</p><p class="mb-0">The process keeps the personal rental experience while replacing separate store files with one shared view.</p></div><div class="col-lg-7"><div class="row g-3"><div class="col-md-6"><article class="card p-4"><h3 class="h4">Customers</h3><p class="mb-0">Reserve skis, bikes, camping equipment, and more; pick up gear at the selected store; and return it with a WOC associate.</p></article></div><div class="col-md-6"><article class="card p-4"><h3 class="h4">Store associates</h3><p class="mb-0">Check shared availability, record reservations and returns, inspect condition, and send damaged gear for repair.</p></article></div><div class="col-12"><div class="alert alert-success mb-0" role="note"><strong>Process improvement:</strong> Every location uses the same status view, so staff can prevent double bookings and keep gear in repair from being rented out.</div></div></div></div></div></div></section>
+
+    <!-- Current operational information retained from Draft 1 -->
+    <section class="section-space soft-bg" id="current-info"><div class="container"><div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4"><div><p class="eyebrow text-success">Current information</p><h2 class="display-6 fw-bold mb-0">Local spreadsheet snapshot</h2></div><p class="mb-0 text-secondary">For demonstration only • Updated Dec. 6, 2026</p></div>
+      <div class="row g-3 mb-4"><div class="col-md-4"><div class="card status p-3"><p class="small text-secondary mb-1">Downtown SLC</p><h3 class="h5 mb-1">14 open reservations</h3><p class="mb-0">Local file last updated 9:10 AM</p></div></div><div class="col-md-4"><div class="card status warning p-3"><p class="small text-secondary mb-1">Sandy</p><h3 class="h5 mb-1">3 items awaiting inspection</h3><p class="mb-0">Local file last updated 8:45 AM</p></div></div><div class="col-md-4"><div class="card status danger p-3"><p class="small text-secondary mb-1">Park City</p><h3 class="h5 mb-1">2 repair holds</h3><p class="mb-0">Local file last updated yesterday</p></div></div></div>
+      <div class="card p-3 p-md-4"><div class="table-responsive"><table class="table align-middle mb-0"><caption class="caption-top">Example records visible only in the local Downtown SLC spreadsheet</caption><thead><tr><th scope="col">Gear</th><th scope="col">Dates</th><th scope="col">Pickup store</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead><tbody><tr><td>2-person backpacking tent</td><td>Dec 8–10</td><td>Downtown SLC</td><td><span class="badge badge-ready">Reserved</span></td><td><button class="btn btn-outline-success btn-sm record-button" type="button">Mark returned</button></td></tr><tr><td>Adult ski package</td><td>Dec 9–12</td><td>Park City</td><td><span class="badge badge-repair">Repair hold</span></td><td><button class="btn btn-outline-secondary btn-sm record-button" type="button">View local note</button></td></tr><tr><td>Trail bike</td><td>Dec 11–13</td><td>Sandy</td><td><span class="badge badge-ready">Reserved</span></td><td><button class="btn btn-outline-success btn-sm record-button" type="button">Mark returned</button></td></tr></tbody></table></div><p id="record-message" class="visually-hidden" aria-live="polite"></p></div>
+    </div></section>
+
+    <!-- NEW FEATURE 1: unified, searchable, status-filtered gear tracker -->
+    <section class="section-space" id="tracker"><div class="container">
+      <div class="row align-items-end g-3 mb-4"><div class="col-lg-7"><p class="eyebrow text-success">Shared gear status tracker</p><h2 class="display-6 fw-bold mb-2">One view for all three stores</h2><p class="mb-0">Search an item or filter by status. This shared view lets associates confirm availability before promising equipment to a customer.</p></div><div class="col-lg-5"><p id="tracker-count" class="tracker-count text-lg-end mb-0" aria-live="polite"></p></div></div>
+      <div class="card p-3 p-md-4"><div class="row g-3 mb-3"><div class="col-md-7"><label class="form-label fw-semibold" for="gear-search">Search gear or ID</label><input class="form-control" id="gear-search" type="search" placeholder="e.g., WOC-101 or tent"></div><div class="col-md-5"><label class="form-label fw-semibold" for="status-filter">Filter by status</label><select class="form-select" id="status-filter"><option value="All">All statuses</option><option value="Available">Available</option><option value="Reserved">Reserved</option><option value="In Repair">In Repair</option></select></div></div>
+        <div class="table-responsive"><table class="table table-hover align-middle mb-0"><caption class="caption-top">Sample inventory status shared by Downtown SLC, Sandy, and Park City</caption><thead><tr><th scope="col">Item ID</th><th scope="col">Gear item</th><th scope="col">Downtown SLC</th><th scope="col">Sandy</th><th scope="col">Park City</th></tr></thead><tbody id="tracker-body"></tbody></table></div>
+        <p id="no-tracker-results" class="text-secondary text-center py-3 mb-0 d-none">No gear matches that search or filter.</p>
+      </div>
+      <div class="row g-3 mt-1"><div class="col-md-6"><div class="alert alert-success h-100 mb-0"><strong>More efficient:</strong> Search quickly replaces checking three separate spreadsheets or calling each store.</div></div><div class="col-md-6"><div class="alert alert-info h-100 mb-0"><strong>More integrated:</strong> A consistent status vocabulary—Available, Reserved, or In Repair—makes handoffs clear.</div></div></div>
+    </div></section>
+
+    <!-- NEW FEATURE 3: return and repair progress tracker -->
+    <section class="section-space soft-bg" id="progress"><div class="container">
+      <div class="row align-items-end g-3 mb-4"><div class="col-lg-8"><p class="eyebrow text-success">Return &amp; repair progress</p><h2 class="display-6 fw-bold mb-2">Know when gear will be ready again</h2><p class="mb-0">Track rental returns and repair work from checkout to availability. Select an item to see its current stage and the expected date it can be reserved again.</p></div><div class="col-lg-4"><label class="form-label fw-semibold" for="progress-item">Choose an item</label><select class="form-select" id="progress-item" aria-describedby="progress-help"></select></div></div>
+      <p id="progress-help" class="visually-hidden">Select a rented or damaged gear item to display its process stage and availability date.</p>
+      <div class="card p-4 p-md-5"><div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4"><div><h3 class="h4 mb-1" id="progress-title">Gear progress</h3><p class="mb-0 text-secondary" id="progress-location"></p></div><div class="text-md-end"><span id="progress-status" class="badge fs-6"></span><p class="mb-0 mt-2 fw-semibold" id="progress-available"></p></div></div>
+        <div class="d-flex align-items-start justify-content-between overflow-auto pb-2" id="progress-steps" aria-label="Gear process stages"></div>
+        <div class="alert alert-info mb-0 mt-4" role="status"><strong>Process improvement:</strong> <span id="progress-note"></span></div>
+      </div>
+    </div></section>
+
+    <!-- NEW FEATURE 4: personalized gear recommendation -->
+    <section class="section-space" id="recommend"><div class="container"><div class="row g-4 align-items-start"><div class="col-lg-5"><p class="eyebrow text-success">Gear match</p><h2 class="display-6 fw-bold">Find the right fit before you reserve</h2><p>Tell us what you are doing and your experience, height, and weight. WOC will suggest an appropriate gear option and size to make planning faster.</p><div class="alert alert-success mb-0"><strong>More self-service:</strong> Customers get a starting recommendation without waiting for an associate, while associates can focus on final safety and fit checks.</div></div><div class="col-lg-7"><div class="card p-4 p-md-5"><form id="recommendation-form" novalidate><div class="row g-3"><div class="col-md-6"><label class="form-label fw-semibold" for="activity">Activity</label><select class="form-select" id="activity" required><option value="">Choose an activity</option><option value="skiing">Downhill skiing</option><option value="snowshoeing">Snowshoeing</option><option value="biking">Trail biking</option><option value="backpacking">Backpacking</option></select><div class="invalid-feedback">Choose an activity.</div></div><div class="col-md-6"><label class="form-label fw-semibold" for="experience">Experience &amp; ability</label><select class="form-select" id="experience" required><option value="">Choose a level</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select><div class="invalid-feedback">Choose an experience level.</div></div><div class="col-md-6"><label class="form-label fw-semibold" for="height">Height (inches)</label><input class="form-control" id="height" type="number" min="48" max="84" inputmode="numeric" placeholder="e.g., 66" required><div class="invalid-feedback">Enter a height from 48–84 inches.</div></div><div class="col-md-6"><label class="form-label fw-semibold" for="weight">Weight (lbs)</label><input class="form-control" id="weight" type="number" min="70" max="350" inputmode="numeric" placeholder="e.g., 140" required><div class="invalid-feedback">Enter a weight from 70–350 lbs.</div></div><div class="col-12"><button class="btn btn-sun btn-lg w-100" type="submit">Get my gear recommendation</button></div></div></form>
+        <div id="recommendation-result" class="border rounded-3 p-4 mt-4 d-none" role="status" aria-live="polite"></div>
+      </div></div></div></div></section>
+
+    <!-- NEW FEATURE 2: reservation form with store-specific blocking and validation -->
+    <section class="section-space soft-bg" id="reserve"><div class="container"><div class="row g-4 align-items-start"><div class="col-lg-5"><p class="eyebrow text-success">Reserve gear</p><h2 class="display-6 fw-bold">Check status before booking</h2><p>Select both the item and pickup store. The form blocks reservations when that item is already reserved or in repair at the selected store.</p><div class="alert alert-warning mb-0"><strong>Why this helps:</strong> Immediate validation prevents duplicate promises and prevents damaged gear from entering a new rental.</div></div><div class="col-lg-7"><div class="card p-4 p-md-5"><form id="reservation-form" novalidate><div class="row g-3"><div class="col-md-6"><label class="form-label fw-semibold" for="customer-name">Customer name</label><input class="form-control" id="customer-name" name="customerName" autocomplete="name" required><div class="invalid-feedback">Please enter your name.</div></div><div class="col-md-6"><label class="form-label fw-semibold" for="customer-email">Email address</label><input class="form-control" id="customer-email" name="customerEmail" type="email" autocomplete="email" required><div class="invalid-feedback">Enter a valid email address.</div></div><div class="col-md-6"><label class="form-label fw-semibold" for="gear-item">Gear item</label><select class="form-select" id="gear-item" name="gearItem" required><option value="">Choose gear</option></select><div class="invalid-feedback">Choose a gear item.</div></div><div class="col-md-6"><label class="form-label fw-semibold" for="pickup-store">Pickup store</label><select class="form-select" id="pickup-store" name="pickupStore" required><option value="">Choose a store</option><option>Downtown SLC</option><option>Sandy</option><option>Park City</option></select><div class="invalid-feedback">Choose a pickup store.</div></div><div class="col-md-6"><label class="form-label fw-semibold" for="pickup-date">Pickup date</label><input class="form-control" id="pickup-date" name="pickupDate" type="date" required><div class="invalid-feedback">Choose a pickup date.</div></div><div class="col-md-6"><label class="form-label fw-semibold" for="return-date">Return date</label><input class="form-control" id="return-date" name="returnDate" type="date" required><div class="invalid-feedback">Choose a return date after pickup.</div></div><div class="col-12"><button class="btn btn-sun btn-lg w-100" type="submit">Check status &amp; reserve</button></div></div></form><div id="reservation-message" class="alert mt-4 mb-0 d-none" role="alert" aria-live="assertive"></div></div></div></div></div></section>
+  </main>
+
+  <!-- Contact footer -->
+  <footer class="py-5" id="contact"><div class="container"><div class="row g-4"><div class="col-md-5"><h2 class="h4">Wasatch Outfitters Collective</h2><p class="mb-0">Questions about a reservation or return? Contact the store handling your rental.</p></div><div class="col-md-4"><h2 class="h5">Store contacts</h2><ul class="list-unstyled mb-0"><li>Downtown SLC · <a href="tel:+18015550101">801-555-0101</a></li><li>Sandy · <a href="tel:+18015550102">801-555-0102</a></li><li>Park City · <a href="tel:+14355550103">435-555-0103</a></li></ul></div><div class="col-md-3"><h2 class="h5">Follow WOC</h2><a href="#home">Instagram</a><span aria-hidden="true"> · </span><a href="#home">Facebook</a><p class="small mt-3 mb-0">© 2026 WOC</p></div></div></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script>
+    // NEW FEATURE 1 DATA: One shared sample inventory record contains every store's current status.
+    const gearInventory = [
+      { id: 'WOC-101', name: '2-person backpacking tent', stores: { 'Downtown SLC': 'Reserved', Sandy: 'Available', 'Park City': 'Available' } },
+      { id: 'WOC-205', name: 'Adult ski package', stores: { 'Downtown SLC': 'Available', Sandy: 'Reserved', 'Park City': 'In Repair' } },
+      { id: 'WOC-318', name: 'Trail bike', stores: { 'Downtown SLC': 'Available', Sandy: 'Reserved', 'Park City': 'Available' } },
+      { id: 'WOC-412', name: 'Four-season sleeping bag', stores: { 'Downtown SLC': 'In Repair', Sandy: 'Available', 'Park City': 'Reserved' } },
+      { id: 'WOC-527', name: 'Snowshoe set', stores: { 'Downtown SLC': 'Available', Sandy: 'Available', 'Park City': 'Reserved' } },
+      { id: 'WOC-634', name: 'Family camping kit', stores: { 'Downtown SLC': 'Reserved', Sandy: 'In Repair', 'Park City': 'Available' } }
+    ];
+    const stores = ['Downtown SLC', 'Sandy', 'Park City'];
+    const trackerBody = document.getElementById('tracker-body');
+    const searchInput = document.getElementById('gear-search');
+    const filterSelect = document.getElementById('status-filter');
+    const noResults = document.getElementById('no-tracker-results');
+    const trackerCount = document.getElementById('tracker-count');
+
+    function statusBadge(status) {
+      const className = status === 'Available' ? 'status-available' : status === 'Reserved' ? 'status-reserved' : 'status-repair';
+      return `<span class="badge ${className}">${status}</span>`;
+    }
+    function renderTracker() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedStatus = filterSelect.value;
+      const matchingItems = gearInventory.filter((item) => {
+        const matchesSearch = item.id.toLowerCase().includes(query) || item.name.toLowerCase().includes(query);
+        const matchesStatus = selectedStatus === 'All' || Object.values(item.stores).includes(selectedStatus);
+        return matchesSearch && matchesStatus;
+      });
+      trackerBody.innerHTML = matchingItems.map((item) => `<tr><th scope="row">${item.id}</th><td>${item.name}</td>${stores.map((store) => `<td>${statusBadge(item.stores[store])}</td>`).join('')}</tr>`).join('');
+      noResults.classList.toggle('d-none', matchingItems.length !== 0);
+      trackerCount.textContent = `${matchingItems.length} of ${gearInventory.length} gear items shown`;
+    }
+    searchInput.addEventListener('input', renderTracker);
+    filterSelect.addEventListener('change', renderTracker);
+    renderTracker();
+
+    // NEW FEATURE 3: Sample items move through a shared return and repair workflow.
+    const progressRecords = [
+      { id: 'WOC-101', name: '2-person backpacking tent', location: 'Downtown SLC', stage: 'Rented', available: 'Dec. 12, 2026', note: 'Expected back from the current renter on Dec. 11; inspection follows return.' },
+      { id: 'WOC-205', name: 'Adult ski package', location: 'Park City', stage: 'In Repair', available: 'Dec. 16, 2026', note: 'Binding adjustment is scheduled with the repair team; the package remains unavailable until final inspection.' },
+      { id: 'WOC-318', name: 'Trail bike', location: 'Sandy', stage: 'Returned', available: 'Dec. 8, 2026', note: 'Returned today and queued for the standard condition check before it can be reserved.' },
+      { id: 'WOC-412', name: 'Four-season sleeping bag', location: 'Downtown SLC', stage: 'Inspected', available: 'Dec. 7, 2026', note: 'Inspection is complete; sanitation and final rack placement are the only remaining steps.' },
+      { id: 'WOC-527', name: 'Snowshoe set', location: 'Sandy', stage: 'Available', available: 'Available now', note: 'This set completed its return and inspection workflow and can be reserved today.' }
+    ];
+    const stages = ['Rented', 'Returned', 'Inspected', 'In Repair', 'Available'];
+    const progressSelect = document.getElementById('progress-item');
+    const progressSteps = document.getElementById('progress-steps');
+    function renderProgress() {
+      const record = progressRecords.find((item) => item.id === progressSelect.value) || progressRecords[0];
+      const stageIndex = stages.indexOf(record.stage);
+      document.getElementById('progress-title').textContent = `${record.name} (${record.id})`;
+      document.getElementById('progress-location').textContent = `Currently tracked at ${record.location}`;
+      const status = document.getElementById('progress-status');
+      status.className = `badge fs-6 ${record.stage === 'Available' ? 'status-available' : record.stage === 'In Repair' ? 'status-repair' : 'status-reserved'}`;
+      status.textContent = record.stage;
+      document.getElementById('progress-available').textContent = `Expected availability: ${record.available}`;
+      document.getElementById('progress-note').textContent = record.note;
+      progressSteps.innerHTML = stages.map((stage, index) => {
+        const stepClass = index < stageIndex ? 'complete' : index === stageIndex ? 'current' : '';
+        const line = index < stages.length - 1 ? `<span class="stage-line ${index < stageIndex ? 'complete' : ''}" aria-hidden="true"></span>` : '';
+        return `<div class="stage-step ${stepClass}" ${index === stageIndex ? 'aria-current="step"' : ''}><span>${stage}</span></div>${line}`;
+      }).join('');
+    }
+    progressRecords.forEach((item) => { const option = document.createElement('option'); option.value = item.id; option.textContent = `${item.name} — ${item.location}`; progressSelect.append(option); });
+    progressSelect.addEventListener('change', renderProgress);
+    renderProgress();
+
+    // NEW FEATURE 4: Rules-based suggestions use the customer's activity, ability, and sizing information.
+    const recommendationForm = document.getElementById('recommendation-form');
+    const recommendationResult = document.getElementById('recommendation-result');
+    function sizeBand(value, limits, labels) { return value < limits[0] ? labels[0] : value < limits[1] ? labels[1] : labels[2]; }
+    recommendationForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      recommendationForm.classList.add('was-validated');
+      if (!recommendationForm.checkValidity()) return;
+      const activity = document.getElementById('activity').value;
+      const level = document.getElementById('experience').value;
+      const height = Number(document.getElementById('height').value);
+      const weight = Number(document.getElementById('weight').value);
+      let option, size, explanation, icon;
+      if (activity === 'skiing') {
+        size = sizeBand(height, [64, 70], ['Short (150–160 cm)', 'Regular (160–170 cm)', 'Long (170–180 cm)']);
+        option = level === 'beginner' ? 'All-mountain ski package with easy-turning skis' : level === 'intermediate' ? 'All-mountain ski package' : 'Performance all-mountain ski package';
+        explanation = `${level[0].toUpperCase() + level.slice(1)} skiers benefit from this setup; your ${height}-inch height suggests the ${size.toLowerCase()} range.`; icon = '⛷';
+      } else if (activity === 'snowshoeing') {
+        size = weight < 150 ? '22-inch snowshoes' : weight < 210 ? '25-inch snowshoes' : '30-inch snowshoes';
+        option = level === 'beginner' ? 'Easy-walk snowshoe set with adjustable poles' : 'Trail snowshoe set with adjustable poles';
+        explanation = `The ${size} provide suitable flotation for your ${weight}-lb total body weight; poles offer extra stability on winter terrain.`; icon = '❄';
+      } else if (activity === 'biking') {
+        size = sizeBand(height, [65, 71], ['Small frame', 'Medium frame', 'Large frame']);
+        option = level === 'beginner' ? 'Hardtail trail bike' : level === 'intermediate' ? 'Full-suspension trail bike' : 'Performance full-suspension trail bike';
+        explanation = `A ${size.toLowerCase()} is a starting fit for your ${height}-inch height, and the ${level} setup matches your expected trail control needs.`; icon = '🚲';
+      } else {
+        size = weight < 140 ? 'Small (40–50 L) pack' : weight < 190 ? 'Medium (55–65 L) pack' : 'Large (65–75 L) pack';
+        option = level === 'beginner' ? 'Weekend backpacking kit with a 2-person tent' : 'Backpacking kit with a lightweight tent';
+        explanation = `The ${size.toLowerCase()} gives an appropriate starting capacity for your ${weight}-lb build; an associate can fine-tune torso fit at pickup.`; icon = '🏕';
+      }
+      recommendationResult.className = 'border border-success rounded-3 p-4 mt-4';
+      recommendationResult.innerHTML = `<div class="d-flex gap-3"><span class="recommendation-icon" aria-hidden="true">${icon}</span><div><p class="eyebrow text-success mb-1">Your suggested setup</p><h3 class="h4 mb-1">${option}</h3><p class="fw-semibold mb-2">Recommended size: ${size}</p><p class="mb-0">${explanation} This is a starting recommendation—please have a WOC associate confirm safe fit and equipment adjustments at pickup.</p></div></div>`;
+    });
+
+    // NEW FEATURE 2: Populate choices from the shared inventory and block unavailable store/item pairs.
+    const gearSelect = document.getElementById('gear-item');
+    gearInventory.forEach((item) => {
+      const option = document.createElement('option');
+      option.value = item.id;
+      option.textContent = `${item.name} (${item.id})`;
+      gearSelect.append(option);
+    });
+    const form = document.getElementById('reservation-form');
+    const reservationMessage = document.getElementById('reservation-message');
+    function showReservationMessage(type, message) {
+      reservationMessage.className = `alert alert-${type} mt-4 mb-0`;
+      reservationMessage.textContent = message;
+    }
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      form.classList.add('was-validated');
+      const pickup = document.getElementById('pickup-date').value;
+      const returnDate = document.getElementById('return-date').value;
+      if (pickup && returnDate && returnDate <= pickup) {
+        document.getElementById('return-date').setCustomValidity('Return date must be after pickup date.');
+      } else {
+        document.getElementById('return-date').setCustomValidity('');
+      }
+      if (!form.checkValidity()) {
+        showReservationMessage('danger', 'Please complete all required fields and choose a return date after the pickup date.');
+        return;
+      }
+      const selectedItem = gearInventory.find((item) => item.id === gearSelect.value);
+      const pickupStore = document.getElementById('pickup-store').value;
+      const status = selectedItem.stores[pickupStore];
+      if (status !== 'Available') {
+        showReservationMessage('danger', `Reservation blocked: ${selectedItem.name} is ${status.toLowerCase()} at ${pickupStore}. Choose another store or item.`);
+        return;
+      }
+      selectedItem.stores[pickupStore] = 'Reserved';
+      renderTracker();
+      showReservationMessage('success', `Reservation confirmed for ${document.getElementById('customer-name').value}: ${selectedItem.name} at ${pickupStore}, ${pickup} through ${returnDate}. The shared tracker is now updated to Reserved.`);
+      form.reset();
+      form.classList.remove('was-validated');
+    });
+
+    // Existing Draft 1 interaction retained for the basic local tracker mockup.
+    document.querySelectorAll('.record-button').forEach((button) => {
+      button.addEventListener('click', () => {
+        const message = document.getElementById('record-message');
+        message.textContent = 'This basic version would update the selected store spreadsheet only.';
+        button.textContent = 'Local update noted';
+        button.disabled = true;
+      });
+    });
+  </script>
+</body>
+</html>
