@@ -21,12 +21,12 @@ Track A
 
 This repository will contain work from the following five labs:
 
-2. Tableau Dashboard & Business Strategy
-3. Thunkable App
-7. Vibe-Coding Prototype
-8. AI-Based Social Media Post Creation & Strategy
-10. Teachable Machine Prototype & Candidate Recommendations
+Lab 2: Tableau Dashboard & Business Strategy<br>
+Lab 3: Thunkable App<br>
+Lab 7: Vibe-Coding Prototype<br>
+Lab 8: AI-Based Social Media Post Creation & Strategy<br>
+Lab 10: Teachable Machine Prototype & Candidate Recommendations<br>
 
 ## Final Deliverable
 
-Our team recommend that WOC implements a new inventory software to replace the disjointed spreadsheet system they are currently using in order to streamline reservation processes, repairing equipment workflows, and mitigate customer dissatisfaction.
+Our team recommends that WOC implements a new inventory software to replace the disjointed spreadsheet system they are currently using in order to streamline reservation processes, repairing equipment workflows, and mitigate customer dissatisfaction.
